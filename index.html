@@ -69,6 +69,7 @@
     .video-wrap { max-width: 400px; margin: 0 auto 8px; padding: 0 16px; }
 
     /* ===== BOTÃO DE COMPRA ===== */
+    .esconder { display: none; } /* a vturb mostra no tempo do pitch ("Mostrar conteúdo oculto", classe esconder) */
     .cta-wrapper {
       max-width: 400px;
       margin: 0 auto;
@@ -175,9 +176,9 @@
   </div>
 
   <!-- ===== BOTÃO DE COMPRA ===== -->
-  <div class="cta-wrapper" style="margin-top:22px">
+  <div class="esconder"><div class="cta-wrapper" style="margin-top:22px">
     <a id="cta-buy" class="cta-button" href="https://checkout.kashpay.com.br/checkout/checkout-1797222530999?utm_source=organic">JE VEUX ACCÉDER À L’APPLICATION</a>
-  </div>
+  </div></div>
   <script>
   /* Repassa as UTMs do anúncio para o checkout. Sem UTMs na visita, fica utm_source=organic. */
   (function(){
@@ -187,6 +188,8 @@
     if(!out.has("utm_source")) out.set("utm_source","organic");
     document.getElementById("cta-buy").href=base+"?"+out.toString();
   })();
+  /* Segurança: se o player da vturb não carregar em 15 s, mostra o botão mesmo assim */
+  setTimeout(function(){ if(!window.customElements || !customElements.get("vturb-smartplayer")){ document.querySelectorAll(".esconder").forEach(function(e){ e.style.display="block"; }); } },15000);
   </script>
 
   <!-- ===== SELOS DE QUALIDADE ===== -->
